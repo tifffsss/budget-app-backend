@@ -29,8 +29,24 @@ export interface UserEntity {
   passwordHash: string;
 }
 
+/** Budget mensuel d'un utilisateur, stocké dans db.json. */
+export interface BudgetEntity {
+  userId: number;
+  month: string; // YYYY-MM
+  amount: number;
+}
+
+/** Budget tel qu'il est renvoyé par l'API. */
+export interface Budget {
+  month: string; // YYYY-MM
+  amount: number;
+  /** false si aucun budget n'a été défini pour ce mois (valeur reprise d'un mois précédent ou par défaut). */
+  isSet: boolean;
+}
+
 export interface DbSchema {
   expenses: ExpenseEntity[];
   categories: CategoryEntity[];
   users: UserEntity[];
+  budgets: BudgetEntity[];
 }

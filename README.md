@@ -13,6 +13,7 @@ npm run start:dev
 | Routes | Sans connexion | Connecté |
 |--------|----------------|----------|
 | `/expenses` (lire, créer, modifier, supprimer) | ✅ au nom de l'utilisateur **Système** (id 1) | ✅ ses propres dépenses |
+| `/budgets/:month` (lire, modifier) | ✅ au nom de l'utilisateur **Système** (id 1) | ✅ son propre budget |
 | `GET /categories` | ✅ | ✅ |
 | `POST /categories`, `DELETE /categories/:id` | ❌ 401 | ✅ |
 | `/auth/*` | ✅ | ✅ |
@@ -83,6 +84,29 @@ Catégories créées par défaut (au premier démarrage, ou si `db.json` n'a pas
 | Loyer       | `pi pi-home`          |
 
 Les catégories existantes sans icône en reçoivent une automatiquement au démarrage.
+
+## Budget mensuel
+
+| Méthode | Route             | Description                                |
+|---------|-------------------|--------------------------------------------|
+| GET     | /budgets/:month   | Budget du mois (`month` au format `YYYY-MM`) |
+| PUT     | /budgets/:month   | Définir le budget du mois                  |
+
+Body PUT (montant ≥ 0) :
+
+```json
+{ "amount": 2000 }
+```
+
+Réponse :
+
+```json
+{ "month": "2026-12", "amount": 2000, "isSet": true }
+```
+
+Si aucun budget n'est défini pour ce mois, `GET` renvoie celui du mois précédent le plus proche, sinon 1000, avec
+`"isSet": false`. Un mois au mauvais format répond 400. Chaque utilisateur a son propre budget (clé `budgets` de
+`db.json`, ajoutée automatiquement au démarrage si elle est absente).
 
 ## Authentification
 

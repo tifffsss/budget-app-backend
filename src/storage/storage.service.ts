@@ -60,6 +60,7 @@ export class StorageService {
         expenses: [],
         categories: defaultCategories(),
         users: [systemUser()],
+        budgets: [],
       };
       this.saveDb(initial);
       return initial;
@@ -73,6 +74,7 @@ export class StorageService {
    * Met à niveau un ancien db.json :
    * - ajoute les catégories par défaut si la clé `categories` est absente ;
    * - ajoute la clé `users` si elle est absente, et l'utilisateur Système (id 1) ;
+   * - ajoute la clé `budgets` si elle est absente ;
    * - attribue à l'utilisateur Système les dépenses qui n'ont pas de `userId` ;
    * - donne une icône aux catégories qui n'en ont pas ;
    * - remplace l'ancien champ texte `category` des dépenses par `categoryId`
@@ -91,6 +93,10 @@ export class StorageService {
     }
     if (!db.users) {
       db.users = [];
+      dirty = true;
+    }
+    if (!db.budgets) {
+      db.budgets = [];
       dirty = true;
     }
     if (!db.users.some((u) => u.id === SYSTEM_USER_ID)) {
