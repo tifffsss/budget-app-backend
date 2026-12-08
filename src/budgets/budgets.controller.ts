@@ -23,7 +23,7 @@ import type { Budget, UserEntity } from '../storage/storage.types';
 import { UpdateBudgetDto } from './dto/update-budget.dto';
 
 /** Budget renvoyé quand l'utilisateur n'en a encore défini aucun. */
-export const DEFAULT_BUDGET = 1000;
+export const DEFAULT_BUDGET = 0;
 
 const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
 

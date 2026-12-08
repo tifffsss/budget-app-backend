@@ -104,7 +104,7 @@ Réponse :
 { "month": "2026-12", "amount": 2000, "isSet": true }
 ```
 
-Si aucun budget n'est défini pour ce mois, `GET` renvoie celui du mois précédent le plus proche, sinon 1000, avec
+Si aucun budget n'est défini pour ce mois, `GET` renvoie celui du mois précédent le plus proche, sinon 0, avec
 `"isSet": false`. Un mois au mauvais format répond 400. Chaque utilisateur a son propre budget (clé `budgets` de
 `db.json`, ajoutée automatiquement au démarrage si elle est absente).
 
